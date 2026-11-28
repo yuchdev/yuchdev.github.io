@@ -161,98 +161,104 @@ async function getCachedMarkdown(slug, date, file) {
 }
 
 // ============================================================================
+// Preview extraction (pure functions: used in the browser as a fallback and by
+// scripts/update_manifest.js in Node to precompute previews into index.json)
+// ============================================================================
+
+/**
+ * Splits Markdown into paragraphs (blank-line separated)
+ * @param {string} Markdown
+ * @returns {string[]}
+ */
+function splitIntoParagraphs(Markdown) {
+    return Markdown
+        .split(/\n\s*\n/)
+        .map(p => p.trim())
+        .filter(p => p.length > 0);
+}
+
+/**
+ * Finds the first sentence boundary after position 300
+ * @param {string} text - plain text
+ * @returns {number} - position to cut, or -1 if not found
+ */
+function findSentenceBoundary(text) {
+    if (text.length <= 300) return text.length;
+
+    const afterThreshold = text.substring(300);
+    // Look for sentence boundaries: `.!?…` followed by space
+    // Allow optional closing quote/bracket before whitespace
+    const boundaryRegex = /[.!?…]["\])]?\s/;
+    const match = afterThreshold.match(boundaryRegex);
+
+    if (match) {
+        return 300 + match.index + match[0].length - 1; // -1 to not include trailing space
+    }
+    return -1; // No boundary found
+}
+
+/**
+ * Extracts preview paragraphs (plain text, NOT escaped) from Markdown
+ * @param {string} Markdown
+ * @returns {string[]} - array of plain-text paragraphs
+ */
+function extractPreviewText(Markdown) {
+    // Remove front matter and code blocks
+    let content = removeFrontMatter(Markdown);
+    content = removeCodeBlocks(content);
+
+    // Split into paragraphs
+    const paragraphs = splitIntoParagraphs(content);
+
+    if (paragraphs.length === 0) {
+        return ['No content available.'];
+    }
+
+    // Check if 2+ paragraphs and combined length < 300
+    if (paragraphs.length >= 2) {
+        const p1Plain = markdownToPlainText(paragraphs[0]);
+        const p2Plain = markdownToPlainText(paragraphs[1]);
+        const combined = p1Plain + "\n\n" + p2Plain;
+
+        if (combined.length < 300) {
+            return [p1Plain, p2Plain];
+        }
+    }
+
+    // Otherwise, join all paragraphs and find the sentence boundary
+    const allPlainText = paragraphs.map(p => markdownToPlainText(p)).join("\n\n");
+
+    if (allPlainText.length <= 300) {
+        return [allPlainText];
+    }
+
+    // Find sentence boundary after 300 chars, or hard cut at 300
+    const cutPos = findSentenceBoundary(allPlainText);
+    const preview = allPlainText.substring(0, cutPos !== -1 ? cutPos : 300).trim();
+
+    return [preview + '…'];
+}
+
+/**
+ * Computes everything the blog list needs from an article's Markdown
+ * @param {string} Markdown
+ * @returns {{preview: string[], reading_time: number}}
+ */
+function computePostSummary(Markdown) {
+    const plainText = markdownToPlainText(removeFrontMatter(removeCodeBlocks(Markdown)));
+    return {
+        preview: extractPreviewText(Markdown),
+        reading_time: calculateReadingTime(plainText)
+    };
+}
+
+// ============================================================================
 // Blog List Page
 // ============================================================================
 
 (() => {
     // Only run on blog.html
     if (!document.querySelector("#blog-list")) return;
-
-    /**
-     * Splits Markdown into paragraphs (blank-line separated)
-     * @param {string} Markdown
-     * @returns {string[]}
-     */
-    function splitIntoParagraphs(Markdown) {
-        return Markdown
-            .split(/\n\s*\n/)
-            .map(p => p.trim())
-            .filter(p => p.length > 0);
-    }
-
-    /**
-     * Finds the first sentence boundary after position 300
-     * @param {string} text - plain text
-     * @returns {number} - position to cut, or -1 if not found
-     */
-    function findSentenceBoundary(text) {
-        if (text.length <= 300) return text.length;
-
-        const afterThreshold = text.substring(300);
-        // Look for sentence boundaries: `.!?…` followed by space
-        // Allow optional closing quote/bracket before whitespace
-        const boundaryRegex = /[.!?…]["\])]?\s/;
-        const match = afterThreshold.match(boundaryRegex);
-        
-        if (match) {
-            return 300 + match.index + match[0].length - 1; // -1 to not include trailing space
-        }
-        return -1; // No boundary found
-    }
-
-    /**
-     * Extracts preview from Markdown according to the specified rules
-     * @param {string} Markdown
-     * @returns {string[]} - array of paragraph HTML strings
-     */
-    function extractPreview(Markdown) {
-        // Remove front matter and code blocks
-        let content = removeFrontMatter(Markdown);
-        content = removeCodeBlocks(content);
-
-        // Split into paragraphs
-        const paragraphs = splitIntoParagraphs(content);
-        
-        if (paragraphs.length === 0) {
-            return ['<p>No content available.</p>'];
-        }
-
-        // Check if 2+ paragraphs and combined length < 300
-        if (paragraphs.length >= 2) {
-            const p1Plain = markdownToPlainText(paragraphs[0]);
-            const p2Plain = markdownToPlainText(paragraphs[1]);
-            const combined = p1Plain + "\n\n" + p2Plain;
-            
-            if (combined.length < 300) {
-                // Return two paragraphs
-                return [
-                    `<p>${escapeHtml(p1Plain)}</p>`,
-                    `<p>${escapeHtml(p2Plain)}</p>`
-                ];
-            }
-        }
-
-        // Otherwise, join all paragraphs and find the sentence boundary
-        const allPlainText = paragraphs.map(p => markdownToPlainText(p)).join("\n\n");
-        
-        if (allPlainText.length <= 300) {
-            // Return the full text as one paragraph
-            return [`<p>${escapeHtml(allPlainText)}</p>`];
-        }
-
-        // Find sentence boundary after 300 chars
-        const cutPos = findSentenceBoundary(allPlainText);
-        
-        let preview;
-        if (cutPos !== -1) {
-            preview = allPlainText.substring(0, cutPos).trim();
-        } else {
-            // Hard cut at 300
-            preview = allPlainText.substring(0, 300).trim();
-        }
-        
-        return [`<p>${escapeHtml(preview)}…</p>`];
-    }
 
     /**
      * Renders a single blog card
@@ -456,16 +462,21 @@ async function getCachedMarkdown(slug, date, file) {
     }
 
     /**
-     * Loads post with Markdown, preview, and reading time
+     * Returns preview and reading time for a post.
+     * Uses the values precomputed in articles/index.json (no network);
+     * falls back to fetching the Markdown if the manifest lacks them.
      * @param {Object} post - post metadata
      * @returns {Promise<{preview: string[], readingTime: number}>}
      */
     async function loadPostMetadata(post) {
-        const Markdown = await getCachedMarkdown(post.slug, post.date, post.file);
-        const preview = extractPreview(Markdown);
-        const plainText = markdownToPlainText(removeFrontMatter(removeCodeBlocks(Markdown)));
-        const readingTime = calculateReadingTime(plainText);
-        return { preview, readingTime };
+        let summary = post;
+        if (!Array.isArray(post.preview)) {
+            summary = computePostSummary(await getCachedMarkdown(post.slug, post.date, post.file));
+        }
+        return {
+            preview: summary.preview.map(p => `<p>${escapeHtml(p)}</p>`),
+            readingTime: summary.reading_time
+        };
     }
 
     /**
@@ -511,7 +522,10 @@ async function getCachedMarkdown(slug, date, file) {
                             tag.toLowerCase().includes(query)
                         );
                         
-                        if (titleMatch || tagsMatch) {
+                        const previewMatch = Array.isArray(post.preview) &&
+                            post.preview.join(' ').toLowerCase().includes(query);
+
+                        if (titleMatch || tagsMatch || previewMatch) {
                             searchResults.push(post);
                             continue;
                         }
@@ -612,22 +626,22 @@ async function getCachedMarkdown(slug, date, file) {
                 const endIdx = Math.min(startIdx + pageSize, postsToShow.length);
                 const pageSlice = postsToShow.slice(startIdx, endIdx);
 
-                // Fetch and render posts
-                const cards = [];
-                for (const post of pageSlice) {
+                // Render posts (in parallel: only hits the network for posts
+                // whose preview is missing from the manifest)
+                const cards = await Promise.all(pageSlice.map(async post => {
                     try {
                         const { preview, readingTime } = await loadPostMetadata(post);
-                        cards.push(renderBlogCard(post, preview, readingTime));
+                        return renderBlogCard(post, preview, readingTime);
                     } catch (err) {
                         console.error(`Error loading post ${post.slug}:`, err);
-                        cards.push(`
+                        return `
                             <article class="blog-card blog-card--error">
                                 <h3 class="blog-card__title">${escapeHtml(post.title)}</h3>
                                 <p>Failed to load preview: ${escapeHtml(err.message)}</p>
                             </article>
-                        `);
+                        `;
                     }
-                }
+                }));
 
                 blogList.innerHTML = filterControls + featuredHtml + cards.join('\n');
                 blogPager.innerHTML = renderPagination(adjustedValidPage, adjustedTotalPages, tagFilter);

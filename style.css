@@ -16,7 +16,8 @@
 /* ----------------------------------------------------------------------------
    1) Google Fonts (Raleway)
    ---------------------------------------------------------------------------- */
-@import url('https://fonts.googleapis.com/css2?family=Raleway:wght@400;500&display=swap');
+/* Loaded via <link> in each page's <head> (an @import here would delay first paint
+   by an extra sequential request, discovered only after this file is parsed). */
 
 /* ----------------------------------------------------------------------------
    2) Base / Reset-ish

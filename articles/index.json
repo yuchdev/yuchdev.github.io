@@ -14,7 +14,12 @@
     "image": {
       "thumbnail": "images/articles/thumbnails/20260321-protecting-children-preserve-privacy.webp",
       "fullsize": "images/articles/fullsize/20260321-protecting-children-preserve-privacy.webp"
-    }
+    },
+    "preview": [
+      "Protect Children, Preserve Privacy, Internet Freedom: Pick Two",
+      "Kids are incredible."
+    ],
+    "reading_time": 9
   },
   {
     "slug": "debugging-in-orbit",
@@ -31,7 +36,11 @@
     "image": {
       "thumbnail": "images/articles/thumbnails/20260319-debugging-in-orbit.webp",
       "fullsize": "images/articles/fullsize/20260319-debugging-in-orbit.webp"
-    }
+    },
+    "preview": [
+      "Debugging in Orbit: How to Design a Space Probe in a System Design Interview\nA couple of colleagues came for ideas about the System Design interview. I was considering this one for a while already, and I think it should be a pure joy to discuss both for interviewer and candidate.\n\"Imagine you are designing a modern version of Voyager-1 using today's technology.…"
+    ],
+    "reading_time": 8
   },
   {
     "slug": "c-vs-cpp-performance-myth",
@@ -48,7 +57,11 @@
     "image": {
       "thumbnail": "images/articles/thumbnails/20260312-c-vs-cpp-performance-myth.webp",
       "fullsize": "images/articles/fullsize/20260312-c-vs-cpp-performance-myth.webp"
-    }
+    },
+    "preview": [
+      "C vs. C++ Performance: Myth and Reality\n\nFor almost two decades I've been writing production systems in both C and C++. Anti-malware engines, network stacks, low-latency messaging systems, embedded software for drones and medtech, system libraries and utilities. And during all those years I've heard the same confident claim so many times that it has practically become part of the office wallpaper:\n\n> \"C++ is slower than C.…"
+    ],
+    "reading_time": 27
   },
   {
     "slug": "lets-take-safe-by-design",
@@ -65,7 +78,12 @@
     "image": {
       "thumbnail": "images/articles/thumbnails/20260308-lets-take-safe-by-design.webp",
       "fullsize": "images/articles/fullsize/20260308-lets-take-safe-by-design.webp"
-    }
+    },
+    "preview": [
+      "\"Let's Take Safe-by-Design Language and Ordinary C++\" (from 90s ads)",
+      "\"C++ is under attack\", \"Rust is safe by design\", \"WG21 has 10 years\" - all of these catchy headlines miss the real issue."
+    ],
+    "reading_time": 3
   },
   {
     "slug": "modern-cpp-still-stands",
@@ -81,7 +99,12 @@
     "image": {
       "thumbnail": "images/articles/thumbnails/20260220-modern-cpp-still-stands.webp",
       "fullsize": "images/articles/fullsize/20260220-modern-cpp-still-stands.webp"
-    }
+    },
+    "preview": [
+      "Modern C++ still stands on raw pointers",
+      "If you personally didn't meet raw new/delete in 2026, it's not the fault of new() and delete()"
+    ],
+    "reading_time": 2
   },
   {
     "slug": "freestanding-cpp-explained",
@@ -97,7 +120,12 @@
     "image": {
       "thumbnail": "images/articles/thumbnails/20260220-freestanding-cpp-explained.webp",
       "fullsize": "images/articles/fullsize/20260220-freestanding-cpp-explained.webp"
-    }
+    },
+    "preview": [
+      "Freestanding C++: The Language You Already Use (Even If You Pretend You Don't)",
+      "I once met an embedded developer who asked me, with genuine concern, the kind usually reserved for safety briefings and kernel panics:"
+    ],
+    "reading_time": 15
   },
   {
     "slug": "portfolio-is-not-decoration",
@@ -112,7 +140,11 @@
     "image": {
       "thumbnail": "images/articles/thumbnails/20260219-portfolio-is-not-decoration.webp",
       "fullsize": "images/articles/fullsize/20260219-portfolio-is-not-decoration.webp"
-    }
+    },
+    "preview": [
+      "Portfolio Is Not Decoration. It's Due Diligence.\nWhen a developer builds a serious portfolio, it's not vanity.\nIt's a signal worth paying attention to.\nCarefully crafted portfolio is the distilled result of years of architectural decisions, trade-offs, refactors, CI failures, design reviews, performance benchmarks, and debugging sessions.…"
+    ],
+    "reading_time": 5
   },
   {
     "slug": "congrats-we-optimized-away",
@@ -128,7 +160,11 @@
     "image": {
       "thumbnail": "images/articles/thumbnails/20260214-congrats-we-optimized-away.webp",
       "fullsize": "images/articles/fullsize/20260214-congrats-we-optimized-away.webp"
-    }
+    },
+    "preview": [
+      "Congratulations, we Optimized Away the Future!\n\nFor years, the entry point into engineering wasn't glamorous. It was maintenance work. Edge cases. Tests nobody wanted to write. Refactors that required patience more than brilliance. But that work wasn't filler - it was exposure. It forced people to read unfamiliar code, trace behavior, and understand why things were built the way they were.…"
+    ],
+    "reading_time": 3
   },
   {
     "slug": "general-cpp-knowledge",
@@ -144,7 +180,12 @@
     "image": {
       "thumbnail": "images/articles/thumbnails/20260127-general-cpp-knowledge.webp",
       "fullsize": "images/articles/fullsize/20260127-general-cpp-knowledge.webp"
-    }
+    },
+    "preview": [
+      "What \"General C++ Knowledge\" Actually Means",
+      "Every time C++ hiring is discussed for more than five minutes, one phrase eventually crawls out of the shadows like an old macro from a forgotten header:"
+    ],
+    "reading_time": 14
   },
   {
     "slug": "planed-obsolescence-perfected",
@@ -161,7 +202,12 @@
     "image": {
       "thumbnail": "images/articles/thumbnails/20260120-planed-obsolescence-perfected.webp",
       "fullsize": "images/articles/fullsize/20260120-planed-obsolescence-perfected.webp"
-    }
+    },
+    "preview": [
+      "Planed Obsolescence: Perfected",
+      "My opinion on Apple is quite unorthodox. \nI've been a user of Apple laptops for more than a decade, and I genuinely consider them a pinnacle of UX engineering. But when it comes to the smartphone, I increasingly see it not as a tool - but as a token of participation."
+    ],
+    "reading_time": 3
   },
   {
     "slug": "ctrl-c-ctrl-candidate",
@@ -180,7 +226,12 @@
     "image": {
       "thumbnail": "images/articles/thumbnails/20260115-ctrl-c-ctrl-candidate.webp",
       "fullsize": "images/articles/fullsize/20260115-ctrl-c-ctrl-candidate.webp"
-    }
+    },
+    "preview": [
+      "Ctrl-C (Ctrl-Candidate)",
+      "Another episode in my collection of \"alternative-reality interviews\""
+    ],
+    "reading_time": 1
   },
   {
     "slug": "vibe-coding-from-engineering",
@@ -198,6 +249,11 @@
     "image": {
       "thumbnail": "images/articles/thumbnails/20260110-vibe-coding-from-engineering.webp",
       "fullsize": "images/articles/fullsize/20260110-vibe-coding-from-engineering.webp"
-    }
+    },
+    "preview": [
+      "Vibe-Coding from the Engineering Perspective: A Horror Story",
+      "I can tell a story about a vibe-coding experiment from an engineering perspective.\nIt starts like a productivity miracle and ends like a horror story - just like any story about vibe-coding."
+    ],
+    "reading_time": 3
   }
 ]
