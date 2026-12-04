@@ -425,6 +425,13 @@ ul.projects p {
    ---------------------------------------------------------------------------- */
 
 /* Blog list container */
+/* Set by the inline script in blog.html while js/blog.js replaces the
+   pre-rendered first page with another page or a tag filter */
+.blog-dynamic #blog-list,
+.blog-dynamic #blog-pager {
+    visibility: hidden;
+}
+
 .blog-list {
     display: flex;
     flex-direction: column;

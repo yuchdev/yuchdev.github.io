@@ -9,9 +9,18 @@
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;500&amp;display=swap"/>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" media="print" onload="this.media='all'"/>
     <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous"/></noscript>
-    <link rel="preload" href="articles/index.json" as="fetch" crossorigin="anonymous"/>
     <link rel="stylesheet" href="style.css"/>
     <title>My Blog</title>
+    <script>
+        // Page 1 of the list is pre-rendered below. When the URL asks for another
+        // page or a tag, hide it until js/blog.js has rendered the right posts.
+        (function () {
+            var params = new URLSearchParams(window.location.search);
+            if (params.get('tag') || parseInt(params.get('page'), 10) > 1) {
+                document.documentElement.classList.add('blog-dynamic');
+            }
+        })();
+    </script>
 </head>
 <body>
 <header>
@@ -36,8 +45,201 @@
             <div class="blog-controls">
                 <input id="blog-search" type="search" placeholder="Search posts…" autocomplete="off" aria-label="Search blog posts">
             </div>
-            <section id="blog-list" class="blog-list"></section>
-            <nav id="blog-pager" class="blog-pager" aria-label="Pagination"></nav>
+            <section id="blog-list" class="blog-list"><!-- prerender:list -->
+            <article class="blog-featured">
+                <div class="blog-featured__label">Latest Post</div>
+                <h3 class="blog-featured__title">
+                    <a href="./posts/protecting-children-preserve-privacy.html">Protect Children, Preserve Privacy, Internet Freedom: Pick Two</a>
+                </h3>
+                <div class="blog-meta">
+                    <time datetime="2026-03-21">Mar 21, 2026</time>
+                    <span class="blog-tags">privacy • security • opinion • internet</span>
+                    <span class="blog-reading-time">~9 min read</span>
+                </div>
+                <div class="blog-preview">
+                    <p>Protect Children, Preserve Privacy, Internet Freedom: Pick Two</p>
+                </div>
+                <a class="blog-readmore" href="./posts/protecting-children-preserve-privacy.html">Continue reading →</a>
+            </article>
+        
+            <article class="blog-card">
+                <h3 class="blog-card__title">
+                    <a href="./posts/debugging-in-orbit.html">Debugging in Orbit: How to Design a Space Probe in a System Design Interview</a>
+                </h3>
+                <div class="blog-meta">
+                    <time datetime="2026-03-19">Mar 19, 2026</time>
+                    <span class="blog-tags">systemdesign • interview • architecture • programming</span>
+                    <span class="blog-reading-time">~8 min read</span>
+                </div>
+                <div class="blog-preview">
+                    <p>Debugging in Orbit: How to Design a Space Probe in a System Design Interview
+A couple of colleagues came for ideas about the System Design interview. I was considering this one for a while already, and I think it should be a pure joy to discuss both for interviewer and candidate.
+&quot;Imagine you are designing a modern version of Voyager-1 using today&#39;s technology.…</p>
+                </div>
+                <a class="blog-readmore" href="./posts/debugging-in-orbit.html">Continue reading →</a>
+            </article>
+        
+
+            <article class="blog-card">
+                <h3 class="blog-card__title">
+                    <a href="./posts/c-vs-cpp-performance-myth.html">C vs C++ Performance: Myth Without a Proof</a>
+                </h3>
+                <div class="blog-meta">
+                    <time datetime="2026-03-12">Mar 12, 2026</time>
+                    <span class="blog-tags">c++ • cpp • c • performance</span>
+                    <span class="blog-reading-time">~27 min read</span>
+                </div>
+                <div class="blog-preview">
+                    <p>C vs. C++ Performance: Myth and Reality
+
+For almost two decades I&#39;ve been writing production systems in both C and C++. Anti-malware engines, network stacks, low-latency messaging systems, embedded software for drones and medtech, system libraries and utilities. And during all those years I&#39;ve heard the same confident claim so many times that it has practically become part of the office wallpaper:
+
+&gt; &quot;C++ is slower than C.…</p>
+                </div>
+                <a class="blog-readmore" href="./posts/c-vs-cpp-performance-myth.html">Continue reading →</a>
+            </article>
+        
+
+            <article class="blog-card">
+                <h3 class="blog-card__title">
+                    <a href="./posts/lets-take-safe-by-design.html">&quot;Let&#39;s Take Safe-by-Design and Ordinary C++ Languages&quot; (from 90s ads)</a>
+                </h3>
+                <div class="blog-meta">
+                    <time datetime="2026-03-08">Mar 8, 2026</time>
+                    <span class="blog-tags">cpp • c++ • rust • security</span>
+                    <span class="blog-reading-time">~3 min read</span>
+                </div>
+                <div class="blog-preview">
+                    <p>&quot;Let&#39;s Take Safe-by-Design Language and Ordinary C++&quot; (from 90s ads)</p>
+<p>&quot;C++ is under attack&quot;, &quot;Rust is safe by design&quot;, &quot;WG21 has 10 years&quot; - all of these catchy headlines miss the real issue.</p>
+                </div>
+                <a class="blog-readmore" href="./posts/lets-take-safe-by-design.html">Continue reading →</a>
+            </article>
+        
+
+            <article class="blog-card">
+                <h3 class="blog-card__title">
+                    <a href="./posts/modern-cpp-still-stands.html">Modern C++ still stands on raw pointers</a>
+                </h3>
+                <div class="blog-meta">
+                    <time datetime="2026-02-20">Feb 20, 2026</time>
+                    <span class="blog-tags">cpp • c++ • lowlevel</span>
+                    <span class="blog-reading-time">~2 min read</span>
+                </div>
+                <div class="blog-preview">
+                    <p>Modern C++ still stands on raw pointers</p>
+<p>If you personally didn&#39;t meet raw new/delete in 2026, it&#39;s not the fault of new() and delete()</p>
+                </div>
+                <a class="blog-readmore" href="./posts/modern-cpp-still-stands.html">Continue reading →</a>
+            </article>
+        
+
+            <article class="blog-card">
+                <h3 class="blog-card__title">
+                    <a href="./posts/freestanding-cpp-explained.html">Freestanding C++ Explained</a>
+                </h3>
+                <div class="blog-meta">
+                    <time datetime="2026-02-20">Feb 20, 2026</time>
+                    <span class="blog-tags">cpp • c++ • embedded</span>
+                    <span class="blog-reading-time">~15 min read</span>
+                </div>
+                <div class="blog-preview">
+                    <p>Freestanding C++: The Language You Already Use (Even If You Pretend You Don&#39;t)</p>
+<p>I once met an embedded developer who asked me, with genuine concern, the kind usually reserved for safety briefings and kernel panics:</p>
+                </div>
+                <a class="blog-readmore" href="./posts/freestanding-cpp-explained.html">Continue reading →</a>
+            </article>
+        
+
+            <article class="blog-card">
+                <h3 class="blog-card__title">
+                    <a href="./posts/portfolio-is-not-decoration.html">Portfolio Is Not Decoration. It&#39;s Due Diligence.</a>
+                </h3>
+                <div class="blog-meta">
+                    <time datetime="2026-02-19">Feb 19, 2026</time>
+                    <span class="blog-tags">career • engineering</span>
+                    <span class="blog-reading-time">~5 min read</span>
+                </div>
+                <div class="blog-preview">
+                    <p>Portfolio Is Not Decoration. It&#39;s Due Diligence.
+When a developer builds a serious portfolio, it&#39;s not vanity.
+It&#39;s a signal worth paying attention to.
+Carefully crafted portfolio is the distilled result of years of architectural decisions, trade-offs, refactors, CI failures, design reviews, performance benchmarks, and debugging sessions.…</p>
+                </div>
+                <a class="blog-readmore" href="./posts/portfolio-is-not-decoration.html">Continue reading →</a>
+            </article>
+        
+
+            <article class="blog-card">
+                <h3 class="blog-card__title">
+                    <a href="./posts/congrats-we-optimized-away.html">Congratulations, We Optimized Away the Future!</a>
+                </h3>
+                <div class="blog-meta">
+                    <time datetime="2026-02-14">Feb 14, 2026</time>
+                    <span class="blog-tags">engineering • juniors • ai</span>
+                    <span class="blog-reading-time">~3 min read</span>
+                </div>
+                <div class="blog-preview">
+                    <p>Congratulations, we Optimized Away the Future!
+
+For years, the entry point into engineering wasn&#39;t glamorous. It was maintenance work. Edge cases. Tests nobody wanted to write. Refactors that required patience more than brilliance. But that work wasn&#39;t filler - it was exposure. It forced people to read unfamiliar code, trace behavior, and understand why things were built the way they were.…</p>
+                </div>
+                <a class="blog-readmore" href="./posts/congrats-we-optimized-away.html">Continue reading →</a>
+            </article>
+        
+
+            <article class="blog-card">
+                <h3 class="blog-card__title">
+                    <a href="./posts/general-cpp-knowledge.html">General C++ Knowledge</a>
+                </h3>
+                <div class="blog-meta">
+                    <time datetime="2026-01-27">Jan 27, 2026</time>
+                    <span class="blog-tags">cpp • c++ • interviews</span>
+                    <span class="blog-reading-time">~14 min read</span>
+                </div>
+                <div class="blog-preview">
+                    <p>What &quot;General C++ Knowledge&quot; Actually Means</p>
+<p>Every time C++ hiring is discussed for more than five minutes, one phrase eventually crawls out of the shadows like an old macro from a forgotten header:</p>
+                </div>
+                <a class="blog-readmore" href="./posts/general-cpp-knowledge.html">Continue reading →</a>
+            </article>
+        
+
+            <article class="blog-card">
+                <h3 class="blog-card__title">
+                    <a href="./posts/planed-obsolescence-perfected.html">Planed Obsolescence: Perfected</a>
+                </h3>
+                <div class="blog-meta">
+                    <time datetime="2026-01-20">Jan 20, 2026</time>
+                    <span class="blog-tags">apple • obsolescence • marketing • ecosystem</span>
+                    <span class="blog-reading-time">~3 min read</span>
+                </div>
+                <div class="blog-preview">
+                    <p>Planed Obsolescence: Perfected</p>
+<p>My opinion on Apple is quite unorthodox. 
+I&#39;ve been a user of Apple laptops for more than a decade, and I genuinely consider them a pinnacle of UX engineering. But when it comes to the smartphone, I increasingly see it not as a tool - but as a token of participation.</p>
+                </div>
+                <a class="blog-readmore" href="./posts/planed-obsolescence-perfected.html">Continue reading →</a>
+            </article>
+        
+
+            <article class="blog-card">
+                <h3 class="blog-card__title">
+                    <a href="./posts/ctrl-c-ctrl-candidate.html">Ctrl-C (Ctrl-Candidate)</a>
+                </h3>
+                <div class="blog-meta">
+                    <time datetime="2026-01-15">Jan 15, 2026</time>
+                    <span class="blog-tags">interviews • cpp • c++ • qt • humor • antipatterns</span>
+                    <span class="blog-reading-time">~1 min read</span>
+                </div>
+                <div class="blog-preview">
+                    <p>Ctrl-C (Ctrl-Candidate)</p>
+<p>Another episode in my collection of &quot;alternative-reality interviews&quot;</p>
+                </div>
+                <a class="blog-readmore" href="./posts/ctrl-c-ctrl-candidate.html">Continue reading →</a>
+            </article>
+        <!-- /prerender:list --></section>
+            <nav id="blog-pager" class="blog-pager" aria-label="Pagination"><!-- prerender:pager --><span class="pager-btn pager-btn--disabled">← Prev</span><span class="pager-num pager-num--active">1</span><a href="./blog.html?page=2" class="pager-num">2</a><a href="./blog.html?page=2" class="pager-btn">Next →</a><!-- /prerender:pager --></nav>
         </div>
     </section>
 </main>

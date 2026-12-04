@@ -4,7 +4,9 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "prerender": "node scripts/prerender.js",
+    "check": "node scripts/prerender.js --check",
+    "test": "for t in tests/test_*.js; do node \"$t\" || exit 1; done"
   },
   "private": true
 }

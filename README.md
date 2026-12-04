@@ -17,6 +17,33 @@ This site includes a blog with markdown-based articles.
 Security features prevent HTML injection and malicious links.
 Articles can include thumbnails for the blog list and full-size images for the article view.
 
+### Publishing an Article
+
+Articles are written in Markdown and pre-rendered into static HTML. The browser never
+parses Markdown: it is served ready-made pages, so the blog loads without extra requests.
+
+| Path | Role |
+|------|------|
+| `articles/*.md` | Article sources (edit these) |
+| `articles/index.json` | Article metadata: `slug`, `title`, `date`, `file`, `tags` (edit these); `image`, `preview`, `reading_time` are generated |
+| `scripts/templates/post.html` | Page template for an article |
+| `posts/<slug>.html` | Generated article pages (do not edit) |
+| `blog.html` | First page of the list is generated between the `prerender:` markers; the rest is hand-written |
+| `articles/drafts/` | Private submodule for local IDE work; never fetched or deployed by CI |
+
+To publish or update an article:
+
+1. Add or edit `articles/YYYYMMDD-slug.md`, and add its entry to `articles/index.json` if it is new.
+2. Run the pre-renderer (it only runs manually, never in CI):
+   ```bash
+   node scripts/prerender.js
+   ```
+3. Commit the Markdown together with the generated files, and push.
+
+The deploy workflow (`.github/workflows/pages.yml`) runs `node scripts/prerender.js --check`
+and the tests, and refuses to deploy if the generated pages are out of date with their sources.
+Run the same checks locally with `npm run check` and `npm test`.
+
 ### Blog Image Generation
 
 Images for articles are stored in:
@@ -26,7 +53,7 @@ Images for articles are stored in:
 To generate stub images for new articles and update the manifest, use:
 ```bash
 node scripts/generate_stubs.js
-node scripts/update_manifest.js
+node scripts/prerender.js
 ```
 The stubs are white WebP files with a black border.
 - Full-size: 840x420
