@@ -1,4 +1,30 @@
-# Yurii Cherkasov
+---
+geometry: margin=1cm
+fontsize: 11pt
+colorlinks: true
+linkcolor: blue
+urlcolor: blue
+header-includes: |
+ \usepackage[default]{sourcesans}
+ \usepackage[normalem]{ulem}
+ \AtBeginDocument{
+ \renewcommand{\UrlFont}{\color{blue}\uline}
+ \let\cvoriginalhref\href
+ \renewcommand{\href}[2]{\cvoriginalhref{#1}{\uline{#2}}}
+ }
+---
+
+<head>
+<meta name="geometry" content="margin=2cm">
+<meta name="fontsize" content="11pt">
+<meta name="fontfamily" content="sourcesans">
+<meta name="fontfamilyoptions" content="default">
+<meta name="colorlinks" content="true">
+<meta name="linkcolor" content="blue">
+<meta name="urlcolor" content="blue">
+</head>
+
+# Yurii Cherkasov - Curriculum Vitae - Brief Version
 
 ## Senior Software Engineer - Technical Lead
 
@@ -10,7 +36,7 @@
   <tbody>
     <tr style="background: transparent;">
       <td style="border: none; padding: 0 1.5em 0.5em 0; vertical-align: top;"><strong>E-mail:</strong></td>
-      <td style="border: none; padding: 0 0 0.5em;"><a href="mailto:yurii.cherkasov@protonmail.com">yurii.cherkasov@protonmail.com</a></td>
+      <td style="border: none; padding: 0 0 0.5em;"><a href="mailto:yurii.cherkasov@pm.me">yurii.cherkasov@protonmail.com</a></td>
     </tr>
     <tr style="background: transparent;">
       <td style="border: none; padding: 0 1.5em 0.5em 0; vertical-align: top;"><strong>Phone:</strong></td>
@@ -33,7 +59,7 @@
 
 ## A little about me
 
-I've spent around 20 years building software across cybersecurity, finance, embedded systems, and medtech. Much of that time has gone into performance — making systems actually run faster, not just look good in design docs. Sometimes it meant rethinking an architecture and achieving 3-5× improvements. Those are still some of my favorite achievements. **A more detailed version of my CV is available** for anyone who wants to explore the projects and decisions behind this brief introduction, either upon request or on my [personal website](https://yuchdev.github.io/cv.html).
+I've spent around 20 years building software across cybersecurity, finance, embedded systems, and medtech. Much of that time has gone into performance — making systems actually run faster, not just look good in design docs. Sometimes it meant rethinking an architecture and achieving 3-5× improvements. Those are still some of my favorite achievements. **A more detailed version of my CV is available** for exploring the projects and decisions behind this brief introduction, either upon request or on my [personal website](https://yuchdev.github.io/cv.html).
 
 Part of my work lives at the nanosecond scale: low-level tuning, concurrency, lock-free algorithms, and the kind of optimization where you really feel the hardware pushing back. But I am just as comfortable stepping back to design a backend service, lead development, improve a build system, or make a CI pipeline reliable enough for the rest of the team to trust.
 
@@ -41,8 +67,8 @@ I like taking ownership of the whole engineering problem, not just the code assi
 
 ## What I bring
 
-- **C/C++ and systems engineering:** Modern C++ (14/17, STL, templates), Boost, Qt5, concurrency, lock-free programming, IPC, POSIX/pthreads, Windows API, profiling (perf, Valgrind, WinDbg), and cross-platform development.
-- **Backend engineering:** Java (11+) and Python, with Django, Flask, and FastAPI; distributed services, REST APIs, database integration, asynchronous processing, and production reliability.
+- **C/C++ and systems engineering:** Modern C++ (14/17, STL, templates), Boost, Qt5, concurrency and lock-free, IPC, POSIX, Windows API, profiling (perf, Valgrind, WinDbg), and cross-platform development.
+- **Backend engineering:** Java (11+) and Python; distributed services, REST APIs, database integration, asynchronous processing, and production reliability.
 - **High-performance applications:** Computer vision with OpenCV, GPU acceleration with NVIDIA CUDA, embedded systems, and low-latency financial software.
 - **Engineering infrastructure:** CMake, CI/CD, Python automation, TeamCity, Jenkins, GitHub Actions, Docker, and AWS deployment and management.
 - **Technical leadership:** System design, Agile/Scrum processes, code reviews, knowledge sharing, and mentoring.
@@ -63,7 +89,7 @@ Other tools collected on [my GitHub](https://github.com/yuchdev)
 **Glorium Technologies — Senior Software Developer / Consultant**  
 *Dec 2023–present · Medtech and embedded systems*
 
-I work on image-processing and embedded products, including a CUDA-accelerated digital pathology scanner. My contributions include porting SDK components from Windows to Linux, performance work, and designing automated build, packaging, and delivery pipelines. I have also worked on a Raspberry Pi-based industrial IoT aggregator, where migrating its storage layer from MongoDB to SQLite with JSONB dropped the Mongo daemons entirely and cut memory consumption by roughly **100-200MB RAM** — critical headroom on constrained embedded hardware.
+I work on image-processing and embedded products, including a CUDA-accelerated digital pathology scanner. My contributions include porting SDK components from Windows to Linux, performance work, and designing automated build, packaging, and delivery pipelines. I have also worked on a Raspberry Pi-based industrial IoT aggregator, where migrating its storage layer from MongoDB to SQLite with JSONB cut memory consumption by roughly **~200MB** RAM — critical headroom on constrained embedded hardware.
 
 **Subjective Agency — Lead Backend Developer**  
 *Jul 2022–Feb 2024 · Ukrainian non-commercial organization*
@@ -90,6 +116,8 @@ I worked on distributed Java/C++ trading and risk-management platforms, includin
 
 One result I'm still particularly proud of: a **450% performance increase** in an internal database through system-level optimization using Windows and POSIX APIs. I also introduced Python-based black-box testing to improve QA coverage.
 
-**Earlier work and shorter engagements:** At **Wärtsilä**, I developed ground-control and onboard software for wildfire-monitoring drones — including GIS visualization and test flights. At **Doctor Web**, where my engineering career began, I worked on anti-malware components and a cross-platform updater. I also contributed to a **RISC-V SDK build/CI project at RoboAuto** and a **cross-platform SDK and CI workflow at Massive** on short-term contract-based positions.
+**Earlier work and shorter engagements**<br>
+At **Wärtsilä**, I developed drone ground and onboard software  — including GIS visualization and flight simulator. At **Doctor Web**, where my engineering career began, I worked on anti-malware components and a cross-platform updater. I also contributed to multiple contract-based position, mainly as CI/CD expert.
 
-**Education:** Software Engineering, Saint Petersburg State Polytechnic University (2010).
+**Education**<br>
+Software Engineering, Saint Petersburg State Polytechnic University (2010).

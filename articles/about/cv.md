@@ -1,6 +1,32 @@
+---
+geometry: margin=2cm
+fontsize: 11pt
+colorlinks: true
+linkcolor: blue
+urlcolor: blue
+header-includes: |
+ \usepackage[default]{sourcesans}
+ \usepackage[normalem]{ulem}
+ \AtBeginDocument{
+ \renewcommand{\UrlFont}{\color{blue}\uline}
+ \let\cvoriginalhref\href
+ \renewcommand{\href}[2]{\cvoriginalhref{#1}{\uline{#2}}}
+ }
+---
+
+<head>
+<meta name="geometry" content="margin=2cm">
+<meta name="fontsize" content="11pt">
+<meta name="fontfamily" content="sourcesans">
+<meta name="fontfamilyoptions" content="default">
+<meta name="colorlinks" content="true">
+<meta name="linkcolor" content="blue">
+<meta name="urlcolor" content="blue">
+</head>
+
 # Yurii Cherkasov
 
-## Senior Software Engineer - Technical Lead
+## Curriculum Vitae - Senior/Staff/Principal Software Engineer - Technical Lead
 
 <table style="display: table !important; width: 100% !important; table-layout: fixed; border: none; border-collapse: collapse;">
   <colgroup>
@@ -10,7 +36,7 @@
   <tbody>
     <tr style="background: transparent;">
       <td style="border: none; padding: 0 1.5em 0.5em 0; vertical-align: top;"><strong>E-mail:</strong></td>
-      <td style="border: none; padding: 0 0 0.5em;"><a href="mailto:yurii.cherkasov@protonmail.com">yurii.cherkasov@protonmail.com</a></td>
+      <td style="border: none; padding: 0 0 0.5em;"><a href="mailto:yurii.cherkasov@pm.me">yurii.cherkasov@protonmail.com</a></td>
     </tr>
     <tr style="background: transparent;">
       <td style="border: none; padding: 0 1.5em 0.5em 0; vertical-align: top;"><strong>Phone:</strong></td>
@@ -30,8 +56,6 @@
     </tr>
   </tbody>
 </table>
-
----
 
 # Overview
 
@@ -66,7 +90,7 @@ Beyond my professional work, I enjoy building open-source tools and educational 
 
 # Professional skills
 
-Extensive experience in C/C++ (including C++14/17, STL, and templates)
+## Extensive experience in C/C++ (including C++14/17, STL, and templates)
 
 * Deep knowledge of generic C++ and Standard Library
 * Concurrency, lock-free, and IPC
@@ -76,7 +100,7 @@ Extensive experience in C/C++ (including C++14/17, STL, and templates)
 * Cross-platform development — one of my most valuable skills
 * Technical writing and C++ educational content
 
-Solid experience with Python
+## Solid experience with Python
 
 * Django and Flask REST Frameworks
 * FastAPI and web-development
@@ -84,7 +108,7 @@ Solid experience with Python
 * Complex CI/CD pipeline automation. Given enough Python, I can automate practically anything
 * AI/ML/DataMining tooling
 
-Strong experience in Java backend development
+## Strong experience in Java backend development
 
 * Core Java 11+
 * Multithreading and concurrency
@@ -93,7 +117,7 @@ Strong experience in Java backend development
 * Java-based CI/CD and enterprise integration
 * Build systems: Maven, Gradle
 
-Unix development
+## Unix development
 
 * POSIX, pthreads
 * Traditional Unix Toolchains: Scripting (bash), Building (GCC,
@@ -101,13 +125,13 @@ Unix development
 * Modern Unix Tools: Profiling (perf, Valgrind), Containerization
   (Docker), Virtualization (KVM, Xen)
 
-Windows development
+## Windows development
 
 * Windows API, multithreading, services, COM and RPC
 * Low-level development, exploit guards, system hooks
 * WinDbg usage and crash-dump analysis
 
-DevOps skills
+## DevOps skills
 
 * Continuous Integration and Delivery combining TeamCity, GitHub Actions, and Python
 * Git(Hub): Version control, Branch and Release Management
@@ -115,7 +139,7 @@ DevOps skills
 * AWS, deployment and management tools
 * MS Server-Side Technologies: Active Directory, Hyper-V Server, Docker for Windows
 
-General skills
+## General skills
 
 * Modern Object-Oriented Analysis and Design
 * XML/XSL/XSD libraries and XPath queries
@@ -142,7 +166,7 @@ OpenCV, NVIDIA CUDA, C#, .NET 8.0, Jenkins, TeamCity
 
 ## 01.2024 — 12.2024
 
-### Empeek — MetTech Software Consulting Company
+### Empeek — MedTech Software Consulting Company
 
 [https://empeek.com/](https://empeek.com/)
 
@@ -273,7 +297,7 @@ One achievement I'm still particularly proud of was a reported 450% performance 
 * Gravity Project. I helped design and develop ground equipment and onboard software for wildfire-monitoring drones. In Java, I built a GUI and GIS (Geographic Information System) for visualizing and analyzing collected data, and I worked on ground-control and onboard components in C/C++. My involvement covered the development lifecycle — application design, bug fixing, unit tests, code reviews, and even test flights.
 * Xlib Event Recorder. I developed an X Window event-logging module for a complex monitoring system using the Xlib API, making it possible to track and analyze system events. I also worked on improvements to the CI pipeline.
 
-*Programming languages, products and technologies:* С/C++, Java SE,
+*Programming languages, products and technologies:* C/C++, Java SE,
 Python, Autotools, CMake, XML/XSL/XPath, Google Test, TeamCity
 
 ## 07.2006 — 07.2009
