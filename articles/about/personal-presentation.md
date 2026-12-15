@@ -1,4 +1,4 @@
-I've been in software engineering for ~20 years across anti-malware, finance, embedded, backend, and medtech. My focus has often been around performance - making systems actually run faster, not just look good in design docs. Sometimes that meant reshaping systems entirely and pushing x3-5 improvements. Those are still some of my favorite achievements.
+I've been in software engineering for ~20 years across anti-malware, finance, embedded, backend, and medtech. My focus has often been around performance - making systems actually run faster, not just look good in design docs. Much of my career has revolved around performance optimization, algorithms, concurrency and efficient data processing, with many achievements being quite measurable, e.g. 450% database engine performance increase and an order-of-magnitude reduction in memory consumption in risk-management system. Those are still some of my favorite achievements.
 
 Part of my work lives at the nanosecond scale, where details matter. I've done low-level tuning, lock-free algorithms, and architecture-specific optimizations - the kind where you really feel the hardware pushing back.
 

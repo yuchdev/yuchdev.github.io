@@ -80,7 +80,7 @@ systems.
 Beyond my professional work, I enjoy building open-source tools and educational resources. Some of these projects are actively used by the community. Here are a few that I'm particularly proud of:
 
 * [Cross-platform SDK](https://github.com/yuchdev/SmbiosSdk) for working with BIOS data
-* [Educational material](https://github.com/yuchdev/cpp) for Advanced C++ courses, which I develop and maintain
+* [Educational Material on C++](https://github.com/yuchdev/cpp) for Advanced C++ courses, which I develop and maintain
 * [Comprehensive C++ Books Catalog](https://github.com/yuchdev/CppBooks), which I created and maintain as a resource for C++ enthusiasts
 * [Low-latency C++ URL shortener](https://github.com/yuchdev/UrlShortener)
 * [Encrypted Information Detection](https://github.com/yuchdev/EncryptionDetect), a tool for detecting encrypted information on drives or networks
